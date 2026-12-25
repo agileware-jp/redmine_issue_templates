@@ -12,7 +12,6 @@
 
       <%= render 'form', { f: f, issue_template: issue_template, project: project, custom_fields: custom_fields,
                             builtin_fields_enable: builtin_fields_enable } %>
-      <div id='preview' class='wiki'></div>
       <%= submit_tag l(:button_create) %>
       <%= link_to l(:button_cancel), { action: 'index'}, data: { confirm: l(:text_are_you_sure) } %>
   <% end %>

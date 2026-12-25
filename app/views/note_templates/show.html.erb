@@ -34,7 +34,6 @@
                           html: { id: 'note_template-form', class: nil, multipart: false } do |f| %>
 
         <%= render 'form', { f: f, note_template: note_template, project: project } %>
-        <div id='preview' class='wiki'></div>
         <%= submit_tag l(:button_save) %>
         <%= link_to l(:button_cancel), { action: 'index' },
                       onclick: 'Element.hide("edit-note_template"); return false' %>
