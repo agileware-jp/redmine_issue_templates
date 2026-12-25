@@ -3,7 +3,7 @@
 # noinspection RubocopInspection
 class IssueTemplatesSettingsController < ApplicationController
   before_action :find_project, :find_user
-  before_action :authorize, :find_issue_templates_setting, except: %i[preview]
+  before_action :authorize, :find_issue_templates_setting
 
   def index; end
 
@@ -13,11 +13,6 @@ class IssueTemplatesSettingsController < ApplicationController
     update_template_setting
     flash[:notice] = l(:notice_successful_update)
     redirect_to action: 'index', project_id: @project
-  end
-
-  def preview
-    @text = params[:settings][:help_message]
-    render partial: 'common/preview'
   end
 
   def menu_items

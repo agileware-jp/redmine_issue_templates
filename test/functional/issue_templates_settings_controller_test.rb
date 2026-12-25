@@ -49,13 +49,6 @@ class IssueTemplatesSettingsControllerTest < Redmine::ControllerTest
                          action: 'index', project_id: @project
   end
 
-  def test_preview_template_setting
-    post :preview, params: { settings: { help_message: 'h1. Preview test.',
-                                         enabled: '1' },
-                             project_id: @project }
-    assert_select 'h1', /Preview test\./, @response.body.to_s
-  end
-
   def test_create_template_setting
     IssueTemplateSetting.delete_all
 
