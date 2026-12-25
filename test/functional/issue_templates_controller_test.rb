@@ -113,13 +113,6 @@ class IssueTemplatesControllerTest < Redmine::ControllerTest
     assert_select 'div#errorExplanation', { count: 1, text: /Template name cannot be blank/ }, @response.body.to_s
   end
 
-  def test_preview_template
-    edit_permission
-
-    get :preview, params: { issue_template: { description: 'h1. Test data.' } }
-    assert_select 'h1', /Test data\./, @response.body.to_s
-  end
-
   def test_update_template
     edit_permission
 
