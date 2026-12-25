@@ -20,7 +20,6 @@
                               multipart: false } do |f| %>
   <%= render 'form', { f: f, trackers: trackers,
                         note_template: note_template, projects: projects, apply_all_projects: apply_all_projects } %>
-  <div id='preview' class='wiki'></div>
   <%= submit_tag l(:button_save) %>
   <%= link_to l(:button_cancel), { action: 'index' },
       onclick: 'Element.hide("edit-note_template"); return false' %>
