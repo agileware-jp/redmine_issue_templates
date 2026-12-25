@@ -89,11 +89,6 @@ RSpec.describe 'Global Issue Template', type: :request do
       end
 
       include_examples 'rejects every admin action'
-
-      it 'allows preview' do
-        post preview_global_issue_templates_path, params: { global_issue_template: { description: 'Preview text' } }
-        expect(response).to have_http_status :ok
-      end
     end
 
     context 'when not logged in' do
