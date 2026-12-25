@@ -11,6 +11,8 @@ describe GlobalIssueTemplatesController, type: :controller do
   before do
     # Prevent to call User.deliver_security_notification when user is created.
     allow_any_instance_of(User).to receive(:deliver_security_notification).and_return(true)
+    # 403画面の描画に必要な組み込みグループ。DatabaseCleanerで消えるため、なければ作る。
+    Group.non_member
     @request.session[:user_id] = user.id
   end
 
