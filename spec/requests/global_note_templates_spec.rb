@@ -114,4 +114,82 @@ RSpec.describe 'Global Note Template', type: :request do
       end
     end
   end
+
+  describe 'authorization' do
+    let!(:template) { FactoryBot.create(:global_note_template, tracker: tracker, name: 'Original', enabled: false) }
+    let(:valid_params) { { global_note_template: { name: 'Changed', description: 'Changed', tracker_id: tracker.id } } }
+    let(:invalid_params) { { global_note_template: { name: '', description: '', tracker_id: tracker.id } } }
+
+    shared_examples 'rejects every admin action' do
+      it 'does not create a template' do
+        expect { post global_note_templates_path, params: valid_params }.not_to change(GlobalNoteTemplate, :count)
+        expect_rejected
+      end
+
+      it 'does not update a template' do
+        put global_note_template_path(template), params: valid_params
+        expect_rejected
+        expect(template.reload.name).to eq 'Original'
+      end
+
+      it 'does not destroy a template' do
+        expect { delete global_note_template_path(template) }.not_to change(GlobalNoteTemplate, :count)
+        expect_rejected
+      end
+
+      it 'does not render the form with invalid params' do
+        post global_note_templates_path, params: invalid_params
+        expect_rejected
+
+        put global_note_template_path(template), params: invalid_params
+        expect_rejected
+      end
+
+      it 'does not reveal whether a template exists' do
+        [template.id, 0].each do |id|
+          get global_note_template_path(id)
+          expect_rejected
+
+          put global_note_template_path(id), params: valid_params
+          expect_rejected
+
+          delete global_note_template_path(id)
+          expect_rejected
+        end
+      end
+    end
+
+    context 'when logged in as a non-admin user' do
+      let(:non_admin) { FactoryBot.create(:user, login: 'non-admin', password: 'password', language: 'en', admin: false) }
+
+      before do
+        # The 403 page needs the builtin group, which DatabaseCleaner truncates.
+        Group.non_member
+        login_request(non_admin.login, 'password')
+      end
+
+      def expect_rejected
+        expect(response).to have_http_status :forbidden
+      end
+
+      include_examples 'rejects every admin action'
+    end
+
+    context 'when not logged in' do
+      def expect_rejected
+        expect(response).to have_http_status :found
+        expect(response.location).to include signin_path
+      end
+
+      include_examples 'rejects every admin action'
+    end
+
+    context 'when logged in as an admin' do
+      before { login_request(user.login, 'password') }
+
+      it 'destroys a template' do
+        expect { delete global_note_template_path(template) }.to change(GlobalNoteTemplate, :count).by(-1)
+      end
+    end
+  end
 end
