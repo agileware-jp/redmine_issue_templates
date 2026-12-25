@@ -28,7 +28,7 @@ Rails.application.routes.draw do
     resources :note_templates, except: [:edit]
   end
 
-  resources :issue_templates, only: [], concerns: [:previewable] do
+  resources :issue_templates, only: [] do
     post 'load', on: :collection
     get 'load_selectable_fields', on: :collection
   end

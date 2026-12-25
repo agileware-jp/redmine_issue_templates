@@ -142,13 +142,6 @@ class IssueTemplatesController < ApplicationController
     { issue_templates: { default: :issue_templates, actions: {} } }
   end
 
-  # preview
-  def preview
-    issue_template = params[:issue_template]
-    @text = (issue_template ? issue_template[:description] : nil)
-    render partial: 'common/preview'
-  end
-
   private
 
   def orphaned
