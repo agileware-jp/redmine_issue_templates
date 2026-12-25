@@ -7,6 +7,7 @@ require File.expand_path('../../../config/environment', __dir__)
 abort('The Rails environment is running in production mode!') if Rails.env.production?
 require File.expand_path('./spec_helper', __dir__)
 require 'selenium-webdriver'
+require_relative 'support/capybara_clear_data_for_origin_wildcard'
 
 ActiveRecord::Migration.maintain_test_schema!
 
