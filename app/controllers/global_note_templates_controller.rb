@@ -7,9 +7,9 @@ class GlobalNoteTemplatesController < ApplicationController
   helper :issue_templates
   menu_item :issues
 
+  before_action :require_admin
   before_action :find_object, only: %i[show update destroy]
   before_action :find_project, only: %i[update]
-  before_action :require_admin, only: %i[index new show], excep: [:preview]
 
   #
   # Action for global template : Admin right is required.
