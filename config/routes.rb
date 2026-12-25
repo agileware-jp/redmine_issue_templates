@@ -6,10 +6,6 @@ Rails.application.routes.draw do
     get 'orphaned_templates', on: :collection
   end
 
-  concern :previewable do
-    post 'preview', on: :collection
-  end
-
   resources :global_issue_templates, except: [:edit], concerns: [:tamplate_common]
 
   # for project issue template
@@ -34,11 +30,11 @@ Rails.application.routes.draw do
   end
 
   # for note temlate
-  resources :note_templates, only: [], concerns: [:previewable] do
+  resources :note_templates, only: [] do
     post 'load', on: :collection
     get 'list_templates', on: :collection
   end
 
   # for global note temlate
-  resources :global_note_templates, except: [:edit], concerns: %i[previewable]
+  resources :global_note_templates, except: [:edit]
 end
