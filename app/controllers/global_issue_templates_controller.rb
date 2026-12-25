@@ -8,7 +8,7 @@ class GlobalIssueTemplatesController < ApplicationController
   include IssueTemplatesHelper
   include IssueTemplatesCommon
   menu_item :issues
-  before_action :require_admin, except: %i[preview]
+  before_action :require_admin
   before_action :find_object, only: %i[show edit update destroy]
   before_action :find_project, only: %i[edit update]
 
@@ -86,15 +86,6 @@ class GlobalIssueTemplatesController < ApplicationController
 
     flash[:notice] = l(:notice_successful_delete)
     redirect_to action: 'index'
-  end
-
-  # preview
-  def preview
-    global_issue_template = params[:global_issue_template]
-    id = params[:id]
-    @text = (global_issue_template ? global_issue_template[:description] : nil)
-    @global_issue_template = GlobalIssueTemplate.find(id) if id
-    render partial: 'common/preview'
   end
 
   private

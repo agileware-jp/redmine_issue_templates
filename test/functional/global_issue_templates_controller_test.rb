@@ -109,9 +109,4 @@ class GlobalIssueTemplatesControllerTest < Redmine::ControllerTest
     # Error message should be displayed.
     assert_select 'div#errorExplanation', { count: 1, text: /Template name cannot be blank/ }, @response.body.to_s
   end
-
-  def test_preview_template
-    get :preview, params: { global_issue_template: { description: 'h1. Global Test data.' } }
-    assert_select 'h1', /Global Test data\./, @response.body.to_s
-  end
 end
