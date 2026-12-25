@@ -19,7 +19,7 @@ Rails.application.routes.draw do
       get 'list_templates', on: :collection
     end
 
-    resources :issue_templates_settings, only: [:edit], concerns: [:previewable] do
+    resources :issue_templates_settings, only: [:edit] do
       patch 'edit', on: :collection
     end
 
