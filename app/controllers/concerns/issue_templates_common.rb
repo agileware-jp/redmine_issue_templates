@@ -105,6 +105,7 @@ module IssueTemplatesCommon
         project = Project.find(project_id)
         assignable_users = (project.assignable_users(tracker).to_a + [project.default_assigned_to]).uniq.compact
         value[:possible_values] = assignable_users.map { |user| user.name }
+        value[:possible_values].push("<< #{l(:label_me)} >>")
         value[:field_format] = 'list'
       end
 

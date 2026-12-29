@@ -68,6 +68,21 @@ RSpec.describe 'Issue Template', type: :request do
     end
   end
 
+  describe 'GET /issue_templates/load_selectable_fields' do
+    let(:role) { Role.find_by(name: 'Issue templates editor') || FactoryBot.create(:role, :issue_templates_editor) }
+
+    before do
+      Setting.send 'plugin_redmine_issue_templates=', 'enable_builtin_fields' => 'true'
+    end
+
+    it 'returns "<< me >>" as a possible value of assignee' do
+      get load_selectable_fields_issue_templates_path(tracker_id: project.trackers.first.id, project_id: project.id)
+
+      assignee = JSON.parse(response.body)['custom_fields']['issue_assigned_to_id']
+      expect(assignee['possible_values']).to include('<< me >>')
+    end
+  end
+
   describe 'PUT /projects/:project_id/issue_templates/:id' do
     context 'with permission' do
       let(:role) { Role.find_by(name: 'Issue templates editor') || FactoryBot.create(:role, :issue_templates_editor) }
